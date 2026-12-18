@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SixTwelve Initiative</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #0a3f30;
+      --green: #007c50;
+      --mint: #1bc0a0;
+      --cream: #e9e1d3;
+      --gold: #a5242a;
+      --ink: #14251e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Manrope, Arial, sans-serif;
+    }
+    .container { max-width: 986px; margin: 0 auto; padding: 0 28px; }
+    header {
+      height: 86px;
+      background: #fbf8f2;
+      border-bottom: 1px solid #d8d1c5;
+    }
+    .nav {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .logo { width: 140px; height: 76px; flex: 0 0 140px; display: block; }
+    .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .brandbar { height: 33px; color: #073c2b; background: #e9e1d3; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .brandbar .container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a {
+      color: #073c2b;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      position: relative;
+      padding: 10px 0;
+    }
+    nav a.active { color: #a5242a; }
+    nav a.active::after { content: ""; position: absolute; right: 0; bottom: 1px; left: 0; height: 2px; background: #a5242a; }
+    .nav-cta {
+      margin-left: 24px;
+      min-width: 103px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #087c50;
+      border-radius: 5px;
+      color: #fff !important;
+      background: #087c50;
+    }
+    nav a.nav-cta::after { display: none; }
+    .menu { display: none; border: 0; background: transparent; font-size: 28px; color: #073c2b; }
+    header .container.nav, .brandbar .container { max-width: 1256px; }
+    .hero {
+      height: 413px;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg,#006d4b 0%,#00724f 100%);
+      color: #fff;
+      overflow-x: clip;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 220px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(0,55,39,.2);
+    }
+    .hero::before { left: -125px; top: 35px; }
+    .hero::after { right: -125px; top: 26px; }
+    .hero-inner {
+      height: 418px;
+      position: relative;
+      top: 23px;
+      padding: 30px 36px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 11px;
+      background: #0a3f30;
+      box-shadow: 0 2px 3px rgba(0,0,0,.08);
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 22px;
+    }
+    .hero-copy { max-width: 620px; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+    h1, h2 {
+      margin: 0;
+      font-family: Cinzel, Georgia, serif;
+      letter-spacing: -.035em;
+    }
+    h1 {
+      max-width: 390px;
+      font-size: 40px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+    .hero-copy h1 { margin: 0 0 8px; }
+    .hero-copy h1::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      margin-top: 10px;
+      background: linear-gradient(90deg,#fff 0 35%,#13996c 35% 100%);
+    }
+    .hero p {
+      max-width: 420px;
+      margin: 8px 0 10px;
+      color: #e1eee8;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .search {
+      display: flex;
+      width: min(100%, 402px);
+      height: 43px;
+      margin: 9px 0 10px;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+    .search label { flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 9px; color: #174535; }
+    .search input { width: 100%; min-width: 0; border: 0; outline: 0; color: #23332d; background: transparent; font: 11px Manrope,sans-serif; }
+    .search input::placeholder { color: #443f36; opacity: 1; }
+    .search button {
+      width: 91px;
+      border: 0;
+      color: #fff;
+      background: #073c2b;
+      font: 600 12px Manrope,sans-serif;
+      cursor: pointer;
+    }
+    .quick-searches { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 10px; }
+    .quick-searches strong { margin-right: 1px; font-size: 9px; font-weight: 600; }
+    .quick-searches button {
+      min-height: 34px;
+      padding: 0 10px;
+      border: 1px solid rgba(255,255,255,.72);
+      color: #fff;
+      background: transparent;
+      font: 10px Manrope,sans-serif;
+      cursor: pointer;
+    }
+    .actions { display: flex; gap: 7px; }
+    .btn {
+      height: 37px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      padding: 0 12px;
+      color: #fff;
+      background: var(--green);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .btn.light { background: #fffdf7; color: var(--forest); }
+    .photo-wrap {
+      position: relative;
+      height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-ring {
+      width: 258px;
+      height: 258px;
+      position: relative;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 8px solid #078c5d;
+      background: #cdd9c6;
+      box-shadow: 0 0 0 6px #0a3f30, 0 0 0 7px rgba(255,255,255,.38), 0 0 0 19px #0a3f30, 0 0 0 20px rgba(255,255,255,.35), 0 0 0 31px #0a3f30, 0 0 0 32px rgba(255,255,255,.3);
+    }
+    .photo-ring img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .orbit-icon {
+      width: 37px;
+      height: 37px;
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      color: #113d2c;
+      background: #fffdf4;
+      font-size: 19px;
+      box-shadow: 0 1px 5px rgba(0,0,0,.15);
+    }
+    .orbit-search { left: 3px; top: 94px; transform: rotate(-10deg); }
+    .orbit-check { right: 9px; top: 20px; transform: rotate(10deg); }
+    .orbit-next { right: -3px; bottom: 56px; color: #fff; background: #a52328; transform: rotate(12deg); }
+    .topics { background: var(--cream); padding: 80px 0 50px; }
+    .section-title {
+      text-align: center;
+      color: #171411;
+      font-size: 27px;
+      text-transform: uppercase;
+    }
+    .section-title .initial { color: #a5242a; }
+    .section-subtitle { margin: 13px 0 12px; color: #6a655d; text-align: center; font-size: 13px; }
+    .title-mark { width: 44px; height: 3px; margin: 5px auto 0; background: linear-gradient(90deg,#0b8d64 0 35%,transparent 35% 65%,#0b8d64 65%); }
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 19px;
+      margin-top: 14px;
+    }
+    .topic-card {
+      min-height: 86px;
+      padding: 17px 12px 12px;
+      border: 1px solid #d9d2c7;
+      border-radius: 8px;
+      color: #073c2b;
+      text-decoration: none;
+      background: #fff;
+      text-align: center;
+      transition: transform .2s, border-color .2s;
+    }
+    .topic-card:hover { transform: translateY(-3px); border-color: var(--green); }
+    .topic-card .icon {
+      width: 29px;
+      height: 29px;
+      margin: 0 auto 6px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: #073c2b;
+      background: #e3eee6;
+      font-size: 17px;
+    }
+    .topic-card h3 { margin: 0; font-size: 10px; font-weight: 700; }
+    .topic-card p { display:none; }
+    .why { background: var(--cream); padding: 72px 0; }
+    .why-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 68px; }
+    .why h2 { font-size: 42px; color: var(--forest); line-height: 1.05; }
+    .why p { color: #66776f; line-height: 1.8; }
+    .why-photo {
+      height: 360px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .why-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+    }
+    .why-photo img:first-child { object-position: 42% center; }
+    .why-photo img:last-child { object-position: 58% center; }
+    [hidden] { display: none !important; }
+    .page-section { padding: 64px 0; }
+    .page-section.soft, .page-intro { background: #e4dccd; }
+    .page-section h1, .page-intro h1 { margin: 0 0 16px; color: var(--forest); font-size: clamp(36px,5vw,54px); }
+    .page-section h2 { margin: 0 0 14px; color: var(--forest); font-size: 26px; }
+    .page-section p, .page-intro p { max-width: 62ch; color: #5e655e; font-size: 14px; line-height: 1.75; }
+    .page-section .lead, .page-intro .lead { font-size: 16px; }
+    .page-intro { padding: 42px 0; }
+    .page-intro .eyebrow, .page-section .eyebrow { margin-bottom: 12px; color: var(--green); }
+    .about-hero, .help-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
+    .about-hero img, .help-hero img { display: block; width: 100%; max-height: 370px; object-fit: cover; border-radius: 12px; }
+    .help-hero { padding: 28px; border-radius: 12px; color: white; background: var(--forest); }
+    .help-hero h1, .help-hero p { color: white; }
+    .value-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .value-card, .volunteer-card, .contact-card { padding: 24px; border: 1px solid #dcd5c9; border-radius: 10px; background: #fff; }
+    .value-card > span { color: var(--green); font-size: 12px; font-weight: 700; }
+    .value-card h2 { margin: 18px 0 8px; }
+    .values-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .values-row img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; }
+    .programme-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; margin-top: 30px; }
+    .programme-card { display: block; padding: 14px; border: 1px solid #ded7cb; border-radius: 10px; color: var(--ink); background: white; text-decoration: none; }
+    .programme-card img { width: 100%; height: 205px; margin-bottom: 12px; border-radius: 7px; object-fit: cover; }
+    .programme-card h2 { margin: 10px 0 4px; font-size: 20px; }
+    .programme-card p { margin: 0 0 12px; }
+    .programme-card b { color: var(--green); font-size: 13px; }
+    .tag { display: inline-block; padding: 4px 9px; border-radius: 999px; color: #075139; background: #dcebe1; font-size: 10px; font-weight: 700; }
+    .page-cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 32px; padding: 24px; border-radius: 10px; background: #dce9df; }
+    .page-cta h2 { margin: 0; }
+    .guide-layout { display: grid; grid-template-columns: 1.5fr .8fr; align-items: start; gap: 38px; }
+    .guide-aside { padding: 14px; border-radius: 10px; background: #fff; }
+    .guide-aside img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 7px; }
+    .guide-aside h2 { margin: 16px 0 5px; font-size: 19px; }
+    .guide-search { display: flex; align-items: center; gap: 10px; height: 46px; margin: 24px 0 12px; padding: 0 14px; border: 1px solid #c9c4b8; border-radius: 6px; background: white; color: var(--forest); }
+    .guide-search input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: 13px Manrope,sans-serif; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 18px; }
+    .filter-chip { padding: 7px 10px; border: 1px solid #c9c4b8; border-radius: 4px; color: var(--forest); background: transparent; font: 10px Manrope,sans-serif; cursor: pointer; }
+    .filter-chip.selected { color: #fff; background: var(--forest); }
+    .question { margin: 10px 0; border: 1px solid #dcd5c9; border-radius: 7px; background: #fff; }
+    .question summary { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; cursor: pointer; color: var(--forest); list-style: none; }
+    .question summary::-webkit-details-marker { display:none; }
+    .question summary span { color: var(--green); font-size: 10px; }
+    .question summary b { font-size: 13px; }
+    .question p, .question small { display: block; margin: 0; padding: 0 16px 12px; }
+    .question small { color: #788078; font-size: 10px; }
+    .source-note { margin-top: 18px; padding: 14px 16px; border-left: 4px solid #d99a22; background: #f3ead9; font-size: 12px !important; }
+    .narrow { max-width: 700px; }
+    .involvement, .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: start; }
+    .involve-photo { width: 100%; max-height: 260px; margin: 12px 0; object-fit: cover; border-radius: 10px; }
+    .volunteer-card h2, .contact-card h2 { margin-top: 10px; }
+    .volunteer-card li { margin: 10px 0; color: #5e655e; font-size: 13px; }
+    .contact-card { margin-top: 20px; }
+    .contact-card a:not(.btn) { color: var(--green); font-size: 13px; }
+    .site-footer { padding: 34px 0; color: #e6eee8; background: #063b2b; }
+    .site-footer .logo { width: 156px; height: 92px; margin-bottom: 16px; padding: 8px 12px; border-radius: 4px; background: #fbf8f2; }
+    .site-footer p { max-width: 68ch; color: #c1d5ca; font-size: 11px; }
+    .footer-links { display: flex; gap: 18px; margin-top: 18px; }
+    .footer-links a { color: #fff; font-size: 11px; text-decoration: none; }
+    .home-section { padding: 60px 0; background: #fff; }
+    .home-section.soft { background: #e9e1d3; }
+    .home-section.dark { color: #fff; background: #0a3f30; }
+    .home-section.dark h2, .home-section.dark p { color: #fff; }
+    .home-section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .home-section-head h2 { margin: 0; color: var(--forest); font-size: 27px; text-transform: uppercase; }
+    .home-section-head p { max-width: 470px; margin: 8px 0 0; color: #68675f; font-size: 13px; }
+    .text-link { color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .home-mission-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
+    .home-mission { padding: 18px; border: 1px solid #dcd5c9; border-radius: 8px; background: #fff; }
+    .home-mission h3 { margin: 0 0 7px; color: var(--forest); font-family: Manrope,sans-serif; font-size: 14px; }
+    .home-mission p { margin: 0; color: #66736b; font-size: 12px; line-height: 1.65; }
+    .home-section .programme-grid { margin-top: 20px; }
+    .home-section .programme-card img { height: 165px; }
+    .home-section .programme-card h2 { font-size: 17px; }
+    .guide-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .guide-preview-grid .question { margin: 0; }
+    .guide-disclaimer { margin-top: 18px; padding: 12px 15px; border-left: 4px solid #d99a22; color: #4d4a42; background: #f3ead9; font-size: 12px; }
+    .home-help-grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; }
+    .home-help-intro { display: flex; align-items: center; gap: 22px; }
+    .home-help-brand-badge { width: 120px; height: 120px; flex: 0 0 120px; object-fit: contain; }
+    .home-help-grid h2 { margin: 0 0 12px; color: #fff; font-size: 28px; }
+    .home-help-grid p { max-width: 650px; color: #d3e4db; font-size: 13px; line-height: 1.7; }
+    .home-help-actions { display: flex; flex-direction: column; gap: 9px; }
+    .help-brand-panel { width: min(100%, 430px); margin-bottom: 20px; padding: 10px 14px; background: #fff; }
+    .help-brand-panel img { display: block; width: 100%; height: auto; }
+    .home-join-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; }
+    .home-join-grid img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; }
+    .home-join-grid h2 { margin: 0 0 12px; color: var(--forest); font-size: 27px; }
+    .home-join-grid p { color: #66736b; font-size: 13px; line-height: 1.7; }
+    .home-contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .home-contact-card { padding: 18px; border-radius: 8px; background: #fff; }
+    .home-contact-card h3 { margin: 0 0 8px; color: var(--forest); font-family: Manrope,sans-serif; font-size: 14px; }
+    .home-contact-card p { margin: 0 0 12px; color: #66736b; font-size: 12px; }
+    .home-contact-card a { color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; }
+    .design-intro { padding: 94px 0 100px; background: #fbf8f2; }
+    .design-intro .container { max-width: 1256px; }
+    .design-eyebrow { margin: 0 0 18px; color: #073c2b; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+    .design-title { max-width: 900px; margin: 0; color: #171411; font-size: clamp(42px,5.3vw,60px); line-height: 1.08; text-transform: uppercase; }
+    .design-title .initial { color: #a5242a; }
+    .design-mark { width: 57px; height: 4px; margin: 28px 0 22px; background: linear-gradient(90deg,#078c5d 0 34%,transparent 34% 64%,#078c5d 64%); }
+    .design-copy { max-width: 650px; margin: 0; color: #625e56; font-size: 18px; line-height: 1.65; }
+    .design-band { padding: 100px 0; background: #e9e1d3; }
+    .design-band .container { max-width: 1256px; }
+    .design-card-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+    .design-value-card { min-height: 190px; padding: 24px; border-radius: 12px; background: #fbf8f2; }
+    .design-value-card h2 { margin: 0 0 20px; color: #171411; font-size: 25px; }
+    .design-value-card h2::first-letter { color: #a5242a; }
+    .design-value-card .design-mark { margin: 0 0 16px; }
+    .design-value-card p { margin: 0; color: #625e56; font-size: 17px; line-height: 1.7; }
+    .programme-list { display: grid; gap: 24px; }
+    .programme-list .programme-card { position: relative; display: grid; grid-template-columns: minmax(250px,360px) 1fr; align-items: center; gap: 24px; padding: 24px; border-radius: 12px; }
+    .programme-list .programme-card img { height: 240px; margin: 0; object-fit: cover; }
+    .programme-list .programme-card h2 { color: #171411; font-size: 27px; }
+    .programme-list .programme-card p { color: #625e56; font-size: 17px; line-height: 1.65; }
+    .programme-list .programme-card .tag { position: absolute; top: 24px; right: 24px; padding: 8px 12px; border-radius: 0; color: #fff; background: #087c50; font-size: 13px; }
+    .programme-list .programme-card b { display: flex; justify-content: space-between; margin-top: 24px; font-size: 15px; }
+    .guide-reference-intro { padding: 48px 0 16px; background: #fbf8f2; }
+    .guide-reference-intro .container, .answer-reference .container { max-width: 1256px; }
+    .guide-reference-intro .design-eyebrow { margin-bottom: 8px; }
+    .guide-reference-intro .design-title { font-size: clamp(42px,5vw,58px); }
+    .guide-reference-intro .design-mark { margin: 10px 0 8px; }
+    .guide-reference-intro .design-copy { margin-bottom: 8px; }
+    .guide-reference-intro .guide-search { height: 56px; margin: 8px 0; border: 1px solid #073c2b; border-radius: 0; font-size: 16px; }
+    .guide-reference-intro .filter-row { justify-content: space-between; gap: 8px; margin: 8px 0 0; }
+    .guide-reference-intro .filter-chip { min-height: 44px; padding: 0 14px; border: 0; border-radius: 0; background: #e9e1d3; font-size: 13px; font-weight: 700; }
+    .guide-reference-intro .filter-chip.selected { color: #171411; background: #e9e1d3; }
+    .guide-reference-intro .filter-chip.selected::after { content: "✓"; display: inline-grid; width: 17px; height: 17px; margin-left: 5px; place-items: center; color: #fff; background: #073c2b; }
+    .guide-filterbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .guide-result-count { color: #073c2b; font-size: 13px; white-space: nowrap; }
+    .answer-list-title { margin: 0 0 14px; color: #073c2b; font-size: 13px; text-transform: uppercase; }
+    .guide-reference .question { margin: 12px 0; border-radius: 12px; }
+    .guide-reference .question summary { flex-direction: row; align-items: center; justify-content: space-between; padding: 18px; color: #171411; font-size: 16px; }
+    .guide-reference .question summary span { display: none; }
+    .guide-reference .question summary b { font-size: 16px; }
+    .guide-reference .question summary::after { content: "+"; color: #073c2b; font-weight: 700; }
+    .guide-reference .question[open] summary::after { content: "−"; }
+    .guide-reference .question p, .guide-reference .question small, .guide-reference .question>a { margin: 0; padding: 0 18px 12px; }
+    .guide-reference .question>a { display: inline-block; padding-bottom: 18px; color: #087c50; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .answer-reference { padding: 68px 0 100px; background: #fbf8f2; }
+    .answer-reference .back-link { display: inline-block; margin-bottom: 40px; color: #073c2b; font-weight: 700; text-decoration: none; }
+    .answer-reference .design-title { max-width: 760px; }
+    .answer-reference .answer-date { max-width: 720px; margin: 24px 0; padding: 18px; border-radius: 12px; background: #e3eee6; color: #625e56; font-size: 17px; }
+    .answer-reference .answer-actions { display: flex; gap: 12px; margin-bottom: 28px; }
+    .answer-reference .answer-actions a, .answer-reference .answer-actions button { min-height: 48px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid #073c2b; color: #073c2b; background: transparent; font: 600 14px Manrope,sans-serif; text-decoration: none; cursor: pointer; }
+    .answer-reference .full-answer { max-width: 720px; }
+    .answer-reference .full-answer h2 { margin: 0 0 16px; color: #171411; font-size: 32px; }
+    .answer-reference .full-answer p { color: #625e56; font-size: 17px; line-height: 1.7; }
+    .involved-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .involved-card { min-height: 230px; padding: 22px; border-radius: 12px; background: #fff; }
+    .involved-card h2 { margin: 0 0 14px; color: #171411; font-size: 24px; }
+    .involved-card h2::first-letter { color: #a5242a; }
+    .involved-card p { min-height: 54px; margin: 0 0 20px; color: #625e56; font-size: 16px; line-height: 1.7; }
+    .involved-card a { display: flex; justify-content: space-between; color: #073c2b; font-weight: 700; text-decoration: none; }
+    .cookie-notice { position: fixed; right: 24px; bottom: 12px; z-index: 50; display: flex; align-items: center; gap: 24px; padding: 16px 18px; border: 1px solid #d8d1c5; background: #fbf8f2; box-shadow: 0 3px 14px rgba(0,0,0,.06); font-size: 12px; }
+    .cookie-notice p { margin: 0; font-weight: 700; white-space: nowrap; }
+    .cookie-notice button, .cookie-notice a { padding: 0; border: 0; color: #073c2b; background: transparent; font: 700 12px Manrope,sans-serif; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .cookie-notice .cookie-accept { color: #a5242a; }
+    .topics-more { margin-top: 30px; }
+    .topics-more a { color: #073c2b; font-size: 15px; font-weight: 700; text-decoration: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .motion-enabled .hero-inner { animation: hero-enter .8s cubic-bezier(.2,.7,.25,1) both; }
+      .motion-enabled .photo-ring { animation: photo-drift 7s ease-in-out 1s infinite; }
+      .motion-enabled .orbit-search { animation: orbit-search-drift 4.8s ease-in-out infinite; }
+      .motion-enabled .orbit-check { animation: orbit-check-drift 5.4s ease-in-out .4s infinite; }
+      .motion-enabled .orbit-next { animation: orbit-next-drift 5s ease-in-out .8s infinite; }
+      .motion-enabled .motion-reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.25,1); transition-delay: var(--motion-delay,0ms); }
+      .motion-enabled .motion-reveal.is-visible { opacity: 1; transform: translateY(0); }
+      nav a:not(.nav-cta), .nav-cta, .btn, .text-link, .quick-searches button, .filter-chip, .question summary, .involved-card a { transition: color .22s ease, background-color .22s ease, border-color .22s ease, transform .22s ease, box-shadow .22s ease; }
+      .topic-card { transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease; }
+      .topic-card .icon { transition: transform .3s ease, background-color .3s ease; }
+      .programme-card, .involved-card, .home-mission, .home-contact-card { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+      .programme-card img, .why-photo img, .home-join-grid img { transition: transform .45s ease; }
+      .btn:hover, .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(0,0,0,.15); }
+      .quick-searches button:hover { background: rgba(255,255,255,.14); }
+      .topic-card:hover { transform: translateY(-5px); box-shadow: 0 10px 24px rgba(8,50,37,.12); }
+      .topic-card:hover .icon { transform: rotate(45deg); background: #d7e8dc; }
+      .programme-card:hover, .involved-card:hover, .home-mission:hover, .home-contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(8,50,37,.1); }
+      .programme-card:hover img, .why-photo img:hover, .home-join-grid img:hover { transform: scale(1.025); }
+      .text-link:hover, .involved-card a:hover { color: #a5242a; }
+      .question summary:hover { color: #087c50; }
+      @keyframes hero-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes photo-drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+      @keyframes orbit-search-drift { 0%,100% { transform: rotate(-10deg) translateY(0); } 50% { transform: rotate(-7deg) translateY(-6px); } }
+      @keyframes orbit-check-drift { 0%,100% { transform: rotate(10deg) translateY(0); } 50% { transform: rotate(7deg) translateY(-7px); } }
+      @keyframes orbit-next-drift { 0%,100% { transform: rotate(12deg) translateY(0); } 50% { transform: rotate(8deg) translateY(6px); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+    @media (min-width: 1101px) {
+      header .container.nav, .brandbar .container { max-width: 1734px; }
+      #home-page .container:not(.hero-inner) { width: min(87%,1734px); max-width: 1734px; }
+      #home-page .hero-inner { width: min(83.9%,1678px); max-width: 1678px; }
+      #home-page .hero { height: clamp(520px,37.5vw,752px); }
+      #home-page .hero-inner { height: clamp(522px,37.6vw,758px); top: clamp(24px,2.5vw,50px); padding: clamp(26px,2.1vw,42px) clamp(30px,3.4vw,68px); border-radius: 16px; }
+      #home-page .hero-copy { max-width: 820px; }
+      #home-page .hero-copy .eyebrow { margin-bottom: clamp(10px,.8vw,16px); font-size: clamp(12px,1vw,20px); }
+      #home-page .hero-copy h1 { max-width: 660px; margin-bottom: clamp(10px,.8vw,16px); font-size: clamp(42px,4vw,82px); line-height: 1.15; }
+      #home-page .hero-copy h1::after { width: 80px; height: 5px; margin-top: 20px; }
+      #home-page .hero-copy p { max-width: min(100%,39vw); margin: clamp(12px,.9vw,18px) 0 clamp(12px,1vw,20px); font-size: clamp(17px,1.25vw,26px); line-height: 1.55; }
+      #home-page .search { width: min(100%,36vw); height: clamp(52px,3.8vw,78px); margin: clamp(12px,.9vw,18px) 0 clamp(10px,.8vw,16px); }
+      #home-page .search label { gap: 14px; padding: 0 16px; font-size: clamp(16px,1.1vw,22px); }
+      #home-page .search input { font-size: clamp(14px,1vw,20px); }
+      #home-page .search button { width: 23%; font-size: clamp(15px,1.1vw,22px); }
+      #home-page .quick-searches { gap: 12px; margin-bottom: clamp(16px,1.1vw,22px); font-size: clamp(13px,1vw,20px); }
+      #home-page .quick-searches strong { font-size: clamp(12px,.95vw,19px); }
+      #home-page .quick-searches button { min-height: clamp(42px,3.1vw,63px); padding: 0 18px; font-size: clamp(13px,1vw,20px); }
+      #home-page .actions { gap: 16px; }
+      #home-page .hero .btn { height: clamp(48px,3.4vw,68px); padding: 0 20px; border-radius: 10px; font-size: clamp(15px,1.1vw,22px); }
+      #home-page .photo-wrap { height: clamp(360px,31vw,625px); }
+      #home-page .photo-ring { width: clamp(290px,24.5vw,500px); height: clamp(290px,24.5vw,500px); border-width: 12px; }
+      #home-page .photo-ring { box-shadow: 0 0 0 8px #0a3f30, 0 0 0 9px rgba(255,255,255,.38), 0 0 0 25px #0a3f30, 0 0 0 26px rgba(255,255,255,.35), 0 0 0 41px #0a3f30, 0 0 0 42px rgba(255,255,255,.3); }
+      #home-page .orbit-icon { width: clamp(42px,3.2vw,64px); height: clamp(42px,3.2vw,64px); font-size: clamp(22px,1.5vw,30px); }
+      #home-page .orbit-search { left: 3px; top: calc(50% - 95px); }
+      #home-page .orbit-check { right: 9px; top: calc(50% - 245px); }
+      #home-page .orbit-next { right: -3px; top: calc(50% + 110px); bottom: auto; }
+      #home-page .topics { padding: clamp(110px,8vw,162px) 0 58px; }
+      #home-page .section-title { font-size: clamp(32px,2.7vw,54px); }
+      #home-page .title-mark { width: 80px; height: 5px; }
+      #home-page .section-subtitle { margin: 13px 0 12px; font-size: clamp(14px,1.3vw,26px); }
+      #home-page .topic-grid { gap: clamp(12px,1.7vw,34px); margin-top: 24px; }
+      #home-page .topic-card { min-height: 156px; padding: 24px 18px; border-radius: 12px; }
+      #home-page .topic-card .icon { width: 56px; height: 56px; margin-bottom: 12px; border-radius: 12px; font-size: 28px; }
+      #home-page .topic-card h3 { font-size: clamp(14px,.95vw,19px); }
+      #home-page .why { padding: clamp(72px,6vw,120px) 0; }
+      #home-page .why-grid { gap: clamp(36px,4vw,80px); }
+      #home-page .why h2 { font-size: clamp(44px,3.2vw,64px); }
+      #home-page .why p { font-size: clamp(16px,1.15vw,23px); }
+      #home-page .why-photo { height: clamp(360px,30vw,600px); gap: 18px; }
+      #home-page .home-section { padding: clamp(54px,4vw,82px) 0; }
+      #home-page .home-section-head h2 { font-size: clamp(28px,2.2vw,44px); }
+      #home-page .home-section-head p { font-size: clamp(15px,1.1vw,22px); }
+      #home-page .home-mission-grid { gap: 22px; }
+      #home-page .home-mission { padding: 24px; }
+      #home-page .home-mission h3, #home-page .home-contact-card h3 { font-size: clamp(16px,1vw,20px); }
+      #home-page .home-mission p, #home-page .home-contact-card p { font-size: clamp(14px,.9vw,18px); }
+      #home-page .home-help-grid h2, #home-page .home-join-grid h2 { font-size: clamp(30px,2.3vw,46px); }
+      #home-page .home-help-grid p, #home-page .home-join-grid p { font-size: clamp(15px,1vw,20px); }
+      #home-page .home-contact-grid { gap: 22px; }
+      #home-page .home-contact-card { padding: 24px; }
+      #home-page .home-contact-card a { font-size: clamp(14px,.9vw,18px); }
+    }
+    @media (max-width: 1100px) {
+      .nav { position: relative; }
+      nav { display: none; }
+      nav.open { position: absolute; z-index: 20; top: 84px; left: 20px; right: 20px; display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 10px 16px; border-radius: 8px; background: #fbf8f2; box-shadow: 0 10px 25px rgba(0,0,0,.2); }
+      nav.open a { display: block; padding: 12px 5px; color: #073c2b; }
+      nav.open a.nav-cta { color: #fff !important; }
+      nav.open .nav-cta { margin: 5px 0; text-align: center; }
+      .menu { display: block; margin-left: auto; }
+      .hero-inner { grid-template-columns: 1fr .75fr; }
+      #home-page .hero-inner { width: calc(100% - 40px); margin-right: auto; margin-left: auto; }
+      .photo-ring { width: 230px; height: 230px; }
+      .topic-grid { grid-template-columns: repeat(4,1fr); }
+      .about-hero, .help-hero { gap: 24px; }
+      .guide-layout { grid-template-columns: 1fr .7fr; gap: 20px; }
+    }
+    @media (max-width: 700px) {
+      header, .nav { height: 76px; }
+      .container { padding: 0 20px; }
+      .logo { width: 116px; height: 66px; flex-basis: 116px; }
+      .hero { height: auto; min-height: 610px; padding: 20px 0 0; }
+      .hero-inner { height: auto; min-height: 590px; top: 0; grid-template-columns: 1fr; padding: 28px 22px; gap: 2px; }
+      h1 { font-size: 36px; }
+      .hero p { font-size: 13px; }
+      .actions { flex-wrap: wrap; }
+      .quick-searches { flex-wrap: wrap; }
+      .photo-wrap { height: 285px; }
+      .photo-ring { width: 210px; height: 210px; }
+      .orbit-search { left: calc(50% - 130px); top: 76px; }
+      .orbit-check { right: calc(50% - 127px); top: 8px; }
+      .orbit-next { right: calc(50% - 145px); bottom: 38px; }
+      .topics { padding: 54px 0 40px; }
+      .section-title { font-size: 22px; }
+      .topic-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .topic-card { padding: 13px 10px; min-height: 82px; }
+      .why-grid { grid-template-columns: 1fr; gap: 28px; }
+      .why h2 { font-size: 34px; }
+      .why-photo { height: 300px; }
+      .about-hero, .help-hero, .values-row, .guide-layout, .involvement, .contact-layout { grid-template-columns: 1fr; }
+      .help-hero { padding: 22px; }
+      .help-hero img { max-height: 250px; }
+      .value-grid, .programme-grid { grid-template-columns: 1fr; }
+      .page-section, .page-intro { padding: 42px 0; }
+      .page-cta { flex-direction: column; align-items: flex-start; }
+      .home-section { padding: 42px 0; }
+      .home-section-head { display: block; }
+      .home-section-head .text-link { display: inline-block; margin-top: 10px; }
+      .home-mission-grid, .guide-preview-grid, .home-contact-grid { grid-template-columns: 1fr; }
+      .home-help-grid, .home-join-grid { grid-template-columns: 1fr; }
+      .home-help-intro { align-items: flex-start; gap: 14px; }
+      .home-help-brand-badge { width: 82px; height: 82px; flex-basis: 82px; }
+      .home-help-actions { flex-direction: row; flex-wrap: wrap; }
+      .home-section .programme-grid { grid-template-columns: 1fr; }
+      #home-page .container:not(.hero-inner) { width: auto; max-width: none; }
+      .brandbar { height: auto; min-height: 33px; }
+      .brandbar .container { gap: 10px; font-size: 9px; }
+      .design-intro, .design-band, .answer-reference { padding: 44px 0; }
+      .design-card-grid, .involved-cards { grid-template-columns: 1fr; }
+      .programme-list .programme-card { grid-template-columns: 1fr; gap: 12px; padding: 14px; }
+      .programme-list .programme-card img { height: 210px; }
+      .programme-list .programme-card .tag { top: 24px; right: 24px; }
+      .guide-filterbar { align-items: flex-start; flex-direction: column; gap: 6px; }
+      .guide-reference-intro .filter-row { justify-content: flex-start; }
+      .guide-reference-intro .filter-chip { padding: 0 8px; font-size: 10px; }
+      .answer-reference .answer-actions { flex-wrap: wrap; }
+      .cookie-notice { right: 8px; bottom: 8px; left: 8px; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+      .cookie-notice p { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#home" aria-label="SixTwelve Initiative home"><img src="assets/sixtwelve-logo.png" alt="SixTwelve Initiative"></a>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#programmes">Programmes</a>
+        <a class="active" href="#voter-guide">Voter guide</a>
+        <a href="#pvc-help-desk">PVC Help Desk</a>
+        <a href="#get-involved">Get involved</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cta" href="#pvc-help-desk">Get PVC help ↗</a>
+      </nav>
+      <button class="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="brandbar"><div class="container"><span>People · Power</span><span>Non-partisan · Volunteer-led</span></div></div>
+
+  <main>
+    <div id="home-page">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Nigeria / People · Power</span>
+          <h1>Vote with confidence.</h1>
+          <p>SixTwelve helps Nigerian voters prepare for election day, find practical answers and get help with their Permanent Voter Card (PVC).</p>
+          <form class="search" action="#voter-guide">
+            <label>
+              <span aria-hidden="true">⌕</span>
+              <input aria-label="Search voter guide" placeholder="Search voter guide">
+            </label>
+            <button type="submit">Search →</button>
+          </form>
+          <div class="quick-searches">
+            <strong>QUICK SEARCHES</strong>
+            <button type="button" onclick="document.querySelector('.search input').value='Find polling unit';location.hash='voter-guide'">Find polling unit</button>
+            <button type="button" onclick="document.querySelector('.search input').value='Late materials';location.hash='voter-guide'">Late materials</button>
+          </div>
+          <div class="actions">
+            <a class="btn light" href="#voter-guide">Open voter guide →</a>
+            <a class="btn" href="#pvc-help-desk">Get PVC help ↗</a>
+          </div>
+        </div>
+        <div class="photo-wrap">
+          <span class="orbit-icon orbit-search" aria-hidden="true">⌕</span>
+          <span class="orbit-icon orbit-check" aria-hidden="true">✓</span>
+          <span class="orbit-icon orbit-next" aria-hidden="true">→</span>
+          <div class="photo-ring">
+            <img src="assets/hero-conversation.jpg" alt="Three Nigerians discussing civic participation">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="topics" id="home-topics">
+      <div class="container">
+        <h2 class="section-title"><span class="initial">B</span>rowse by topic</h2>
+        <div class="title-mark"></div>
+        <p class="section-subtitle">Find voter guide questions for each stage of the election.</p>
+        <div class="topic-grid">
+          <a class="topic-card" href="#voter-guide">
+            <span class="icon">→</span>
+            <h3>Before election day</h3>
+            <p>Plan before you leave</p>
+          </a>
+          <a class="topic-card" href="#voter-guide">
+            <span class="icon">→</span>
+            <h3>At the polling unit</h3>
+            <p>Find practical polling-day answers</p>
+          </a>
+          <a class="topic-card" href="#voter-guide">
+            <span class="icon">→</span>
+            <h3>If something goes wrong</h3>
+            <p>Know where to turn</p>
+          </a>
+          <a class="topic-card" href="#voter-guide">
+            <span class="icon">→</span>
+            <h3>After you vote</h3>
+            <p>Know what happens next</p>
+          </a>
+        </div>
+        <div class="topics-more"><a href="#voter-guide">See all voter guide topics&nbsp; →</a></div>
+      </div>
+    </section>
+
+    <section class="why" id="home-about">
+      <div class="container why-grid">
+        <div>
+          <span class="eyebrow" style="color:#07976f;border-color:#b9d7ca">About SixTwelve</span>
+          <h2>People.<br>Power.</h2>
+          <p>Our name remembers 12 June 1993, when Nigerians turned out to make their voices heard. People. Power is the principle that guides our work today.</p>
+          <a class="btn" href="#about">Learn about us</a>
+        </div>
+        <div class="why-photo">
+          <img src="assets/community.jpg" alt="Community members discussing civic participation">
+          <img src="assets/hero.jpg" alt="Voters waiting in line outside a polling area">
+        </div>
+      </div>
+    </section>
+    <section class="home-section">
+      <div class="container">
+        <div class="home-mission-grid">
+          <article class="home-mission"><h3>Our mission</h3><p>Make democracy easier to understand and participation easier to practise.</p></article>
+          <article class="home-mission"><h3>Our belief</h3><p>Citizenship is an everyday responsibility: ask questions, verify information, vote with confidence and keep public institutions accountable.</p></article>
+          <article class="home-mission"><h3>Our vision</h3><p>Build useful civic resources, widen access to voter information and make civic learning commonplace.</p></article>
+        </div>
+        <div style="margin-top:20px"><a class="text-link" href="#about">More about SixTwelve →</a></div>
+      </div>
+    </section>
+
+    <section class="home-section soft">
+      <div class="container">
+        <div class="home-section-head">
+          <div><h2>Our programmes</h2><p>Practical tools for election day, PVC support and civic learning in communities, schools and campuses.</p></div>
+          <a class="text-link" href="#programmes">Explore all programmes →</a>
+        </div>
+        <div class="programme-grid">
+          <a class="programme-card" href="#voter-guide"><img src="assets/voter-guide.jpg" alt="Voters preparing together"><span class="tag">Available</span><h2>Polling Unit Ready</h2><p>Search sample answers and prepare for before, during and after election day.</p><b>Browse voter guide →</b></a>
+          <a class="programme-card" href="#pvc-help-desk"><img src="assets/pvc-help.jpg" alt="A voter checking information on a phone"><span class="tag">Available</span><h2>PVC Help Desk</h2><p>Practical help locating or collecting your Permanent Voter Card.</p><b>Get PVC help →</b></a>
+          <a class="programme-card" href="#programmes"><img src="assets/civic-learning.jpg" alt="Community members sharing ideas"><span class="tag">In development</span><h2>Clean Voter Register</h2><p>Learn how to check public voter records and where to report concerns to INEC.</p><b>Programme details →</b></a>
+        </div>
+        <p style="margin:18px 0 0;color:#62665f;font-size:12px">Democracy in Schools and Six Zones Youth Roundtables are also in development. <a class="text-link" href="#programmes">See what’s coming →</a></p>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <div class="home-section-head">
+          <div><h2>Voter guide</h2><p>Find sample answers for common voter questions, organised by stage of the election.</p></div>
+          <a class="text-link" href="#voter-guide">Search the full guide →</a>
+        </div>
+        <div class="guide-preview-grid">
+          <details class="question"><summary><span>Before election day</span><b>How do I find my polling unit?</b></summary><p>Check your polling unit through INEC’s official voter resources before you travel.</p><small>Sample answer · Verify current details with INEC.</small></details>
+          <details class="question"><summary><span>At the polling unit</span><b>What if election materials arrive late?</b></summary><p>Document the delay and check current instructions with official election sources.</p><small>Sample answer · Verify current details with INEC.</small></details>
+          <details class="question"><summary><span>If something goes wrong</span><b>What should I do if I feel unsafe?</b></summary><p>Put your safety first. Move away from immediate danger and ask an official where to report it.</p><small>Sample answer · Verify current details with INEC.</small></details>
+          <details class="question"><summary><span>After you vote</span><b>Can I stay to observe the count?</b></summary><p>Check current INEC guidance and follow directions from polling officials.</p><small>Sample answer · Verify current details with INEC.</small></details>
+        </div>
+        <div class="guide-disclaimer">These are sample answers, not current election instructions. Always check official INEC guidance before acting.</div>
+      </div>
+    </section>
+
+    <section class="home-section dark">
+      <div class="container home-help-grid">
+        <div class="home-help-intro"><img class="home-help-brand-badge" src="assets/voter-help-desk-badge.jpg" alt="Voter Help Desk"><div><span class="eyebrow">PVC Help Desk</span><h2>Can’t find or collect your PVC?</h2><p>Ask a practical question about checking your status, locating your card or understanding collection steps. You do not need to send your Voter Identification Number, a photo of your PVC or any other ID document. The Help Desk is an independent citizen initiative, not part of INEC.</p></div></div>
+        <div class="home-help-actions"><a class="btn" href="https://wa.me/2348101574610" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><a class="btn light" href="tel:+2348101574610">Call +234 810 157 4610</a><a class="text-link" style="color:#9fe0c8" href="#pvc-help-desk">Help desk details →</a></div>
+      </div>
+    </section>
+
+    <section class="home-section soft">
+      <div class="container home-join-grid">
+        <img src="assets/volunteers.jpg" alt="Volunteers working together at a community event">
+        <div><span class="eyebrow">Get involved</span><h2>Give a few hours a week.</h2><p>Volunteer your time, invite us to a school or work with us on practical civic education. Roles are unpaid and include voter-guide support, PVC Help Desk, schools and campuses, and youth roundtables.</p><p>Please use your own contact details and never share voter ID information.</p><a class="btn" href="#get-involved">See ways to take part →</a></div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="container">
+        <div class="home-section-head"><div><h2>Contact SixTwelve</h2><p>Get in touch about PVC support, volunteering, school visits or civic learning.</p></div><a class="text-link" href="#contact">Contact page →</a></div>
+        <div class="home-contact-grid">
+          <article class="home-contact-card"><h3>PVC questions</h3><p>Reach the independent PVC Help Desk on WhatsApp or by phone.</p><a href="https://wa.me/2348101574610" target="_blank" rel="noopener">WhatsApp ↗</a></article>
+          <article class="home-contact-card"><h3>Volunteer or invite us</h3><p>Ask about unpaid volunteer roles or a civic learning session at your school.</p><a href="#get-involved">Get involved →</a></article>
+          <article class="home-contact-card"><h3>Privacy and independence</h3><p>We do not ask for ID documents, voter identification numbers or payments.</p><a href="#legal">Read privacy information →</a></article>
+        </div>
+      </div>
+    </section>
+    </div>
+    <div class="route-page" id="route-page" hidden></div>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <a class="logo" href="#home" aria-label="SixTwelve Initiative home"><img src="assets/sixtwelve-logo.png" alt="SixTwelve Initiative"></a>
+      <p>People · Power. Non-partisan and volunteer-led.</p>
+      <p>The SixTwelve Initiative and PVC Help Desk are independent citizen initiatives, not affiliated with INEC.</p>
+      <div class="footer-links">
+        <a href="#about">About</a><a href="#programmes">Programmes</a><a href="#contact">Contact</a><a href="#legal">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <aside class="cookie-notice" aria-label="Cookie preferences">
+    <p>Optional cookies are off.</p>
+    <button type="button" onclick="dismissCookies('off')">Keep off</button>
+    <button class="cookie-accept" type="button" onclick="dismissCookies('accepted')">Accept</button>
+    <a href="#legal">Privacy</a>
+  </aside>
+  <script>
+    const guideQuestions = [
+      ["Before election day", "How do I find my polling unit?", "Check your polling unit through INEC’s official voter resources before you travel.", "answer-polling-unit", "Check your polling information through official INEC voter resources before you travel. Confirm the location and any current instructions directly with INEC.", "find polling unit, polling unit location"],
+      ["At the polling unit", "What if election materials arrive late?", "Document the delay and check current instructions with official election sources.", "answer-late-materials", "Materials sometimes arrive late. Don’t go home: stay in the queue, note the time, and report the delay to a polling official. Follow current instructions from INEC.", "late materials, delayed materials, queue, delay"],
+      ["If something goes wrong", "What should I do if I feel unsafe?", "Put your safety first. Move away from immediate danger and ask an official where to report it.", "answer-safety", "Put your safety first. Move away from immediate danger and seek help from an appropriate official. Follow current safety guidance and report concerns through official channels.", "unsafe, danger, safety"],
+      ["After you vote", "Can I stay to observe the count?", "Check current INEC guidance and follow directions from polling officials.", "answer-count", "Check current INEC guidance on observation. If permitted, remain in the designated area and follow directions from polling officials.", "count, counting, results"]
+    ];
+    const questionsMarkup = () => guideQuestions.map(([topic, question, answer, route, fullAnswer, keywords]) =>
+      `<details class="question" data-question="${question.toLowerCase()} ${topic.toLowerCase()} ${answer.toLowerCase()} ${keywords}"><summary><span>${topic}</span><b>${question}</b></summary><p>${answer}</p><small>Sample answer · Always verify current guidance with INEC.</small><a href="#${route}">Read the full answer →</a></details>`
+    ).join("");
+    const answerPage = ([topic, question, answer, route, fullAnswer]) => `<section class="answer-reference"><div class="container">
+      <a class="back-link" href="#voter-guide">Back to voter guide&nbsp; →</a>
+      <p class="design-eyebrow">Sample answer / ${topic}</p><h1 class="design-title"><span class="initial">${question.charAt(0)}</span>${question.slice(1)}</h1><div class="design-mark"></div>
+      <p class="design-copy">${answer}</p><p class="answer-date">Sample information · Verify current details with INEC before acting.</p>
+      <div class="answer-actions"><a href="https://www.inecnigeria.org/" target="_blank" rel="noopener">Official INEC source&nbsp; →</a><button type="button" onclick="shareCurrentAnswer()">Share this answer&nbsp; ↗</button></div>
+      <div class="answer-actions"><a href="assets/voter-guide.jpg" target="_blank" rel="noopener">Preview share image&nbsp; ↗</a></div>
+      <section class="full-answer"><h2>Full answer</h2><p>${fullAnswer}</p><p>This is a sample answer, not current election guidance. Confirm the latest information with INEC before acting.</p></section>
+      <p><a class="text-link" href="#${route}">Return to this answer ↑</a></p>
+    </div></section>`;
+    const pageContent = {
+      about: () => `<section class="design-intro"><div class="container"><p class="design-eyebrow">01 / Our story</p><div class="about-hero"><div><h1 class="design-title"><span class="initial">W</span>hy SixTwelve</h1><div class="design-mark"></div><p class="design-copy">Our name remembers 12 June 1993, when Nigerians turned out to make their voices heard. People · Power is the principle that guides our work today.</p></div><img src="assets/community.jpg" alt="Community members gathered for a discussion"></div></div></section>
+        <section class="design-band"><div class="container design-card-grid"><article class="design-value-card"><h2>Our mission</h2><div class="design-mark"></div><p>Make democracy easier to understand and participation easier to practise.</p></article><article class="design-value-card"><h2>The Office of the Citizen</h2><div class="design-mark"></div><p>Citizenship is an everyday responsibility. Ask questions, verify information, vote with confidence and keep public institutions accountable.</p></article></div></section>`,
+      programmes: () => `<section class="design-intro"><div class="container"><p class="design-eyebrow">02 / The work</p><h1 class="design-title"><span class="initial">O</span>ur programmes</h1><div class="design-mark"></div><p class="design-copy">From a first question about voting to sustained civic learning, find the project that fits what you need.</p></div></section>
+        <section class="design-band"><div class="container programme-list">
+        <a class="programme-card" href="#voter-guide"><img src="assets/hero.jpg" alt="Voters waiting outside a polling area"><div><span class="design-eyebrow">01</span><span class="tag">Now</span><h2>Polling Unit Ready</h2><div class="design-mark"></div><p>Use our non-partisan sample guide to explore typical polling-day questions. Always check current official guidance.</p><b>Explore programme <span>→</span></b></div></a>
+        <a class="programme-card" href="#pvc-help-desk"><img src="assets/pvc-help.jpg" alt="A voter checking information on a phone"><div><span class="design-eyebrow">02</span><span class="tag">Now</span><h2>PVC Help Desk</h2><div class="design-mark"></div><p>Get practical help locating or collecting your Permanent Voter Card. Never send ID documents or voter numbers.</p><b>Explore programme <span>→</span></b></div></a>
+        <article class="programme-card"><img src="assets/civic-learning.jpg" alt="Community members sharing ideas"><div><span class="design-eyebrow">03</span><span class="tag">In development</span><h2>Clean Voter Register</h2><div class="design-mark"></div><p>Learn how to check public voter records and where to report concerns to INEC.</p><b>Programme in development <span>→</span></b></div></article>
+        <article class="programme-card"><img src="assets/volunteers.jpg" alt="Volunteers working together"><div><span class="design-eyebrow">04</span><span class="tag">Coming next</span><h2>Democracy in Schools</h2><div class="design-mark"></div><p>Practical civic learning sessions being developed for students and educators.</p><b>Coming next <span>→</span></b></div></article>
+        <article class="programme-card"><img src="assets/community.jpg" alt="Young people taking part in a community conversation"><div><span class="design-eyebrow">05</span><span class="tag">In development</span><h2>Six Zones Youth Roundtables</h2><div class="design-mark"></div><p>Spaces for young Nigerians to discuss civic participation and public life.</p><b>Programme in development <span>→</span></b></div></article>
+        </div><div class="container"><div class="page-cta"><h2>Want a session at your school?</h2><a class="btn" href="#get-involved">Invite us →</a></div></div></section>`,
+      "voter-guide": () => `<section class="guide-reference-intro"><div class="container"><p class="design-eyebrow">Polling Unit Ready / Voter Guide</p><h1 class="design-title"><span class="initial">V</span>oter guide</h1><div class="design-mark"></div><p class="design-copy">Start with a question. Check the source before you act.</p>
+        <label class="guide-search"><span aria-hidden="true">⌕</span><input id="guide-search" type="search" placeholder="Search the voter guide" oninput="filterGuide(this.value)"></label>
+        <div class="guide-filterbar"><div class="filter-row"><button class="filter-chip selected" onclick="filterTopic('all',this)">All topics</button>${[...new Set(guideQuestions.map(q=>q[0]))].map(t=>`<button class="filter-chip" onclick="filterTopic('${t}',this)">${t}</button>`).join("")}</div><strong class="guide-result-count"><span id="guide-count">${guideQuestions.length}</span> results</strong></div>
+        </div></section><section class="design-band guide-reference"><div class="container"><h2 class="answer-list-title">Sample answers / Verify with INEC</h2><div class="question-list">${questionsMarkup()}</div><p class="source-note">These sample answers show how the guide works. They are not current election instructions.</p><a class="btn" href="#pvc-help-desk">Ask the PVC Help Desk on WhatsApp ↗</a></div></section>`,
+      "answer-polling-unit": () => answerPage(guideQuestions[0]),
+      "answer-late-materials": () => answerPage(guideQuestions[1]),
+      "answer-safety": () => answerPage(guideQuestions[2]),
+      "answer-count": () => answerPage(guideQuestions[3]),
+      "pvc-help-desk": () => `<section class="page-intro"><div class="container help-hero"><div><div class="help-brand-panel"><img src="assets/voter-help-desk.png" alt="Voter Help Desk — PVC support for every voter"></div><span class="eyebrow">PVC Help Desk</span><h1>Can’t get your PVC?<br>We’ll help you sort it.</h1><p>Ask a practical question about locating or collecting your Permanent Voter Card. You do not need to send us your ID.</p><div class="actions"><a class="btn" href="https://wa.me/2348101574610" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><a class="btn light" href="tel:+2348101574610">Call +234 810 157 4610</a></div></div><img src="assets/pvc-help.jpg" alt="A voter using a phone to check information"></div></section>
+        <section class="page-section"><div class="container narrow"><span class="eyebrow">Common questions</span><h2>How can we help?</h2><details class="question"><summary><b>What can the Help Desk help with?</b></summary><p>We can explain official steps for checking your PVC status, finding where to collect it or asking INEC about a collection issue.</p></details><details class="question"><summary><b>Do I need to send an ID?</b></summary><p>No. Do not send your Voter Identification Number, a photo of your PVC or any other identity document.</p></details><details class="question"><summary><b>Is the Help Desk part of INEC?</b></summary><p>No. It is run by an independent, non-partisan citizen initiative.</p></details><p class="source-note">Never send ID documents or pay anyone for PVC assistance.</p></div></section>`,
+      "get-involved": () => `<section class="design-intro"><div class="container"><p class="design-eyebrow">Take part / People · Power</p><h1 class="design-title"><span class="initial">G</span>et involved</h1><div class="design-mark"></div><p class="design-copy">Volunteer your time, invite us to a school or work with us on practical civic education.</p></div></section>
+        <section class="design-band"><div class="container involved-cards"><article class="involved-card"><h2>Volunteer</h2><p>Give a few hours a week to practical civic work.</p><a href="#contact">Volunteer <span>→</span></a></article><article class="involved-card"><h2>Invite us to your school</h2><p>Start a conversation about a practical civic learning session.</p><a href="#contact">Invite us to your school <span>→</span></a></article><article class="involved-card"><h2>Partner with us</h2><p>Work with us on non-partisan civic education.</p><a href="#contact">Partner with us <span>→</span></a></article></div></section>`,
+      contact: () => `<section class="page-section"><div class="container contact-layout"><div><span class="eyebrow">Say hello</span><h1>Contact</h1><p class="lead">For PVC questions, the Help Desk is quickest to reach on WhatsApp. For everything else, send us a message.</p><div class="contact-card"><h2>PVC Help Desk</h2><p>Get practical help with locating or collecting your PVC.</p><a class="btn" href="https://wa.me/2348101574610" target="_blank" rel="noopener">Chat on WhatsApp ↗</a><p><a href="tel:+2348101574610">+234 810 157 4610</a></p></div></div><div class="contact-card"><h2>General enquiries</h2><p>Reach out about school visits, volunteering or civic learning.</p><a class="btn light" href="https://wa.me/2348101574610?text=Hello%20SixTwelve" target="_blank" rel="noopener">Message the team →</a></div></div></section>`,
+      legal: () => `<section class="page-section"><div class="container narrow"><span class="eyebrow">Your information</span><h1>Privacy and terms</h1><p class="lead">We aim to collect as little personal information as possible.</p><h2>Information you share</h2><p>Only provide contact details when you choose to contact or volunteer with us. We do not request voter identification numbers, PVC photos, identity documents or payments.</p><h2>Cookies</h2><p>Optional cookies are off by default. This preview does not use advertising or analytics cookies.</p><h2>Independence</h2><p>The SixTwelve Initiative and PVC Help Desk are independent citizen initiatives and are not affiliated with INEC.</p><p class="source-note">Have a privacy question? <a href="#contact">Contact us.</a></p></div></section>`
+    };
+    const motionObserver = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window
+      ? new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" })
+      : null;
+    const observedMotionElements = new Set();
+    function observeMotion() {
+      if (!motionObserver) return;
+      document.body.classList.add("motion-enabled");
+      observedMotionElements.forEach(element => {
+        if (!element.isConnected) {
+          motionObserver.unobserve(element);
+          observedMotionElements.delete(element);
+        }
+      });
+      const targets = document.querySelectorAll(
+        "#home-page > section:not(.hero), #route-page > section, #route-page > main, #home-page .topic-card, #home-page .programme-card, #home-page .home-mission, #home-page .home-contact-card, #route-page .programme-card, #route-page .involved-card, #route-page .design-value-card"
+      );
+      targets.forEach(element => {
+        if (observedMotionElements.has(element)) return;
+        if (element.matches(".topic-card, .programme-card, .involved-card, .home-mission, .home-contact-card, .design-value-card")) {
+          const index = Array.prototype.indexOf.call(element.parentElement.children, element);
+          element.style.setProperty("--motion-delay", `${Math.min(index * 65, 260)}ms`);
+        }
+        element.classList.add("motion-reveal");
+        observedMotionElements.add(element);
+        motionObserver.observe(element);
+      });
+    }
+    function renderPage() {
+      const requestedRoute = location.hash.slice(1) || "home";
+      const route = requestedRoute === "pvc-help" ? "pvc-help-desk" : requestedRoute;
+      const isHome = route === "home" || !pageContent[route];
+      document.getElementById("home-page").hidden = !isHome;
+      const page = document.getElementById("route-page");
+      page.hidden = isHome;
+      page.innerHTML = isHome ? "" : pageContent[route]();
+      if (route === "voter-guide") {
+        const search = document.getElementById("guide-search");
+        if (search) search.addEventListener("input", () => filterGuide(search.value));
+      }
+      document.querySelectorAll("nav a").forEach(link => link.classList.toggle("active", link.hash === `#${route}`));
+      document.querySelector("nav").classList.remove("open");
+      document.querySelector(".menu").setAttribute("aria-expanded", "false");
+      document.title = isHome ? "SixTwelve Initiative" : `${route.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase())} · SixTwelve Initiative`;
+      window.scrollTo(0, 0);
+      observeMotion();
+    }
+    function filterGuide(value) {
+      const term = value.trim().toLowerCase();
+      const questions = [...document.querySelectorAll(".question[data-question]")];
+      questions.forEach(item => item.hidden = !item.dataset.question.includes(term));
+      updateGuideCount(questions);
+    }
+    function updateGuideCount(questions) {
+      const count = document.getElementById("guide-count");
+      if (count) count.textContent = String(questions.filter(item => !item.hidden).length);
+    }
+    function dismissCookies(choice) {
+      localStorage.setItem("sixtwelve-cookie-choice", choice);
+      document.querySelector(".cookie-notice").hidden = true;
+    }
+    async function shareCurrentAnswer() {
+      if (navigator.share) {
+        await navigator.share({ title: document.title, url: location.href });
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(location.href);
+        alert("Answer link copied.");
+      } catch {
+        alert("Could not copy the link. Copy it from your address bar.");
+      }
+    }
+    document.querySelector(".menu").addEventListener("click", event => {
+      const nav = document.querySelector("nav");
+      const open = nav.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+    function filterTopic(topic, button) {
+      document.querySelectorAll(".filter-chip").forEach(item => item.classList.remove("selected"));
+      button.classList.add("selected");
+      const questions = [...document.querySelectorAll(".question[data-question]")];
+      questions.forEach((item, index) => {
+        item.hidden = topic !== "all" && guideQuestions[index][0] !== topic;
+      });
+      updateGuideCount(questions);
+    }
+    if (localStorage.getItem("sixtwelve-cookie-choice")) document.querySelector(".cookie-notice").hidden = true;
+    window.addEventListener("hashchange", renderPage);
+    renderPage();
+  </script>
+</body>
+</html>
