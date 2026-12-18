@@ -259,7 +259,7 @@
     .topic-card p { display:none; }
     .why { background: var(--cream); padding: 72px 0; }
     .why-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 68px; }
-    .why h2 { font-size: 42px; color: var(--forest); line-height: 1.05; }
+    .why h2 { width: fit-content; max-width: 100%; font-size: 42px; color: #171411; line-height: 1.05; text-transform: uppercase; }
     .why p { color: #66776f; line-height: 1.8; }
     .why-photo {
       height: 360px;
@@ -337,7 +337,7 @@
     .home-section.dark { color: #fff; background: #0a3f30; }
     .home-section.dark h2, .home-section.dark p { color: #fff; }
     .home-section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-    .home-section-head h2 { margin: 0; color: var(--forest); font-size: 27px; text-transform: uppercase; }
+    .home-section-head h2 { width: fit-content; max-width: 100%; margin: 0; color: #171411; font-size: 27px; text-transform: uppercase; }
     .home-section-head p { max-width: 470px; margin: 8px 0 0; color: #68675f; font-size: 13px; }
     .text-link { color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; }
     .home-mission-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
@@ -360,7 +360,16 @@
     .help-brand-panel img { display: block; width: 100%; height: auto; }
     .home-join-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; }
     .home-join-grid img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; }
-    .home-join-grid h2 { margin: 0 0 12px; color: var(--forest); font-size: 27px; }
+    .home-join-grid h2 { width: fit-content; max-width: 100%; margin: 0 0 12px; color: #171411; font-size: 27px; text-transform: uppercase; }
+    .home-section-head h2::first-letter, .why h2::first-letter, .home-join-grid h2::first-letter { color: #a5242a; }
+    .home-section-head h2::after, .why h2::after, .home-join-grid h2::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 3px;
+      margin: 7px auto 0;
+      background: linear-gradient(90deg,#0b8d64 0 35%,transparent 35% 65%,#0b8d64 65%);
+    }
     .home-join-grid p { color: #66736b; font-size: 13px; line-height: 1.7; }
     .home-contact-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
     .home-contact-card { padding: 18px; border-radius: 8px; background: #fff; }
@@ -501,6 +510,7 @@
       #home-page .why { padding: clamp(72px,6vw,120px) 0; }
       #home-page .why-grid { gap: clamp(36px,4vw,80px); }
       #home-page .why h2 { font-size: clamp(44px,3.2vw,64px); }
+      #home-page .home-section-head h2::after, #home-page .why h2::after, #home-page .home-join-grid h2::after { width: clamp(44px,4vw,80px); height: clamp(3px,.25vw,5px); margin-top: clamp(7px,.5vw,10px); }
       #home-page .why p { font-size: clamp(16px,1.15vw,23px); }
       #home-page .why-photo { height: clamp(360px,30vw,600px); gap: 18px; }
       #home-page .home-section { padding: clamp(54px,4vw,82px) 0; }
